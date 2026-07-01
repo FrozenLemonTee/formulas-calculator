@@ -1,0 +1,8 @@
+import {
+  "FrozenLemonTee/formulas-calculator" @lib,
+  "moonbitlang/core/env",
+}
+
+options(
+  "is-main": true,
+)
