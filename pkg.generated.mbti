@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "FrozenLemonTee/formulas-calculator"
+
+import {
+  "FrozenLemonTee/LunarUnits/core/unit",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse_format_style(String) -> @unit.FormatStyle?
+
+pub fn run_calc(String, Array[InputBinding], format? : String) -> CommandResult
+
+pub fn run_list() -> CommandResult
+
+pub fn run_show(String) -> CommandResult
+
+// Errors
+
+// Types and methods
+pub(all) enum CommandResult {
+  Ok(String)
+  Err(String)
+} derive(Eq, @debug.Debug)
+pub impl Show for CommandResult
+
+pub struct InputBinding {
+  name : String
+  value : String
+} derive(Eq, @debug.Debug)
+pub fn InputBinding::name(Self) -> String
+pub fn InputBinding::new(String, String) -> Self
+pub fn InputBinding::value(Self) -> String
+
+// Type aliases
+
+// Traits
+
