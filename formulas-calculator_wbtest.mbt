@@ -106,3 +106,23 @@ test "si output format" {
     Ok("6 kg·m/s²"),
   )
 }
+
+///|
+test "calc normalizes compatible mass units" {
+  assert_eq(
+    run_calc("sensible-heat", [
+      binding("mass", "2 g"),
+      binding("specific_heat", "4186 J/(kg*K)"),
+      binding("temperature_difference", "10 K"),
+    ]),
+    Ok("83.72 kg*m^2/s^2"),
+  )
+}
+
+///|
+test "calc normalizes compatible length units" {
+  assert_eq(
+    run_calc("work", [binding("force", "10 N"), binding("distance", "10 cm")]),
+    Ok("1 kg*m^2/s^2"),
+  )
+}

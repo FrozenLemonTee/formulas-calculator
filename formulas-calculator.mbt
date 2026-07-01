@@ -58,6 +58,38 @@ pub fn parse_format_style(style : String) -> @unit.FormatStyle? {
 }
 
 ///|
+fn canonical_unit(dimension : @dimension.Dimension) -> @unit.Un? {
+  let candidates : Array[@unit.Un] = [
+    @si.kilogram,
+    @si.meter,
+    @si.second,
+    @si.ampere,
+    @si.kelvin,
+    @si.mole,
+    @si.candela,
+    @si.meter / @si.second.pow(2),
+    @mechanics.meter_per_second,
+    @mechanics.newton,
+    @mechanics.joule,
+    @mechanics.watt,
+    @angle.radian,
+    @mechanics.joule / @angle.radian,
+    @electromagnetism.volt,
+    @electromagnetism.ohm,
+    @thermal.joule_per_kilogram_kelvin,
+    @thermal.watt_per_meter_kelvin,
+    @thermal.watt_per_square_meter_kelvin,
+    @si.meter.pow(2),
+  ]
+  for unit in candidates {
+    if unit.dimension().is_same(dimension) {
+      return Some(unit)
+    }
+  }
+  None
+}
+
+///|
 pub fn run_list() -> CommandResult {
   let entries = @formula_catalog.all().entries()
   let mut output = ""
@@ -126,7 +158,15 @@ fn build_env(
             "input `\{input.name()}` expects dimension \{input.dimension()}, got \{value.dimension()}",
           )
         }
-        env = env.with_input(input.name(), value)
+        let normalized = match canonical_unit(input.dimension()) {
+          None => value
+          Some(target) =>
+            value.to(target) catch {
+              _ =>
+                return EnvError("failed to normalize input `\{input.name()}`")
+            }
+        }
+        env = env.with_input(input.name(), normalized)
       }
     }
   }
