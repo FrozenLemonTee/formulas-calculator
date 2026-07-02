@@ -1,6 +1,6 @@
 name = "FrozenLemonTee/formulas-calculator"
 
-version = "0.1.1"
+version = "0.1.2"
 
 readme = "README.md"
 
@@ -15,6 +15,6 @@ preferred_target = "native"
 description = "A small LunarFormulas-powered formula calculation CLI."
 
 import {
-  "FrozenLemonTee/LunarFormulas@0.3.0",
+  "FrozenLemonTee/LunarFormulas@0.3.1",
   "FrozenLemonTee/LunarUnits@0.1.6",
 }

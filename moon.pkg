@@ -1,14 +1,9 @@
 import {
   "FrozenLemonTee/LunarFormulas/catalog" @formula_catalog,
   "FrozenLemonTee/LunarFormulas/common" @formula_common,
-  "FrozenLemonTee/LunarUnits/core/dimension",
   "FrozenLemonTee/LunarUnits/core/quantity",
   "FrozenLemonTee/LunarUnits/core/unit",
-  "FrozenLemonTee/LunarUnits/units/angle",
   "FrozenLemonTee/LunarUnits/units/electromagnetism",
-  "FrozenLemonTee/LunarUnits/units/mechanics",
-  "FrozenLemonTee/LunarUnits/units/si",
-  "FrozenLemonTee/LunarUnits/units/thermal",
   "FrozenLemonTee/LunarUnits/notation/parser",
   "FrozenLemonTee/LunarUnits/notation/preset",
 }
